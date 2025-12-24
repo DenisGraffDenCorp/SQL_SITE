@@ -150,11 +150,14 @@ async function loadReport(type) {
 
 function performSearch() {
   const q = document.getElementById('q').value;
+  const type = document.getElementById('searchType').value;
+
   if (!q) {
     alert('Enter search query');
     return;
   }
-  fetch(API + '/search?q=' + encodeURIComponent(q), {
+
+  fetch(API + '/search?q=' + encodeURIComponent(q) + '&type=' + type, {
     headers: { 'Authorization': 'Bearer ' + token }
   })
     .then(r => r.json())
@@ -164,7 +167,8 @@ function performSearch() {
       } else {
         document.getElementById('searchData').innerHTML = '<p>No results</p>';
       }
-    });
+    })
+    .catch(e => console.error('Search error:', e));
 }
 
 if (token && currentUser) {

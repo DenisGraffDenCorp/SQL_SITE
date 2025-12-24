@@ -46,8 +46,14 @@
 
             <div id="search" class="view" style="display:none">
                 <h2>Search</h2>
-                <input id="q" placeholder="Search...">
-                <button onclick="performSearch()">Search</button>
+                <div style="display:flex; gap:10px; margin-bottom:20px;">
+                    <select id="searchType">
+                        <option value="product">Товары</option>
+                        <option value="seller">Продавцы</option>
+                    </select>
+                    <input id="q" placeholder="Search...">
+                    <button onclick="performSearch()">Search</button>
+                </div>
                 <div id="searchData"></div>
             </div>
         </div>
