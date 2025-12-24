@@ -1,6 +1,7 @@
 const { Pool } = require('pg');
 require('dotenv').config();
 
+
 const pool = new Pool({
   host: process.env.DB_HOST,
   port: process.env.DB_PORT,
@@ -9,6 +10,7 @@ const pool = new Pool({
   database: process.env.DB_NAME,
 });
 
+
 pool.connect((err, client, release) => {
   if (err) console.error('❌ DB Error:', err);
   else {
@@ -16,6 +18,7 @@ pool.connect((err, client, release) => {
     release();
   }
 });
+
 
 module.exports = {
   getAllTables: async () => {
@@ -55,8 +58,8 @@ module.exports = {
     return res.rows[0];
   },
   
-  executeQuery: async (sql) => {
-    const res = await pool.query(sql);
+  executeQuery: async (sql, params = []) => {
+    const res = await pool.query(sql, params);
     return res.rows;
   }
 };
