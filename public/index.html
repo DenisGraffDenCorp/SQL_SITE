@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DB Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login" class="screen active">
+        <div class="box">
+            <h1>📊 Database Manager</h1>
+            <input id="username" placeholder="admin" value="admin">
+            <input id="password" type="password" placeholder="admin123" value="admin123">
+            <button onclick="login()">Войти</button>
+        </div>
+    </div>
+
+    <div id="app" class="screen">
+        <div class="sidebar">
+            <h2>Database</h2>
+            <button onclick="view('tables')">🔧 Tables</button>
+            <button onclick="view('reports')">📈 Reports</button>
+            <button onclick="view('search')">🔍 Search</button>
+            <button onclick="logout()">🚪 Exit</button>
+        </div>
+
+        <div class="content">
+            <div id="tables" class="view active">
+                <h2>Tables</h2>
+                <select id="table" onchange="loadTable()"></select>
+                <button onclick="addRow()">+ Add</button>
+                <div id="tableData"></div>
+            </div>
+
+            <div id="reports" class="view" style="display:none">
+                <h2>Reports</h2>
+                <button onclick="loadReport('sellers-products')">1. Sellers Products</button>
+                <button onclick="loadReport('active-discounts')">2. Active Discounts</button>
+                <button onclick="loadReport('orders-by-status')">3. Orders by Status</button>
+                <button onclick="loadReport('deliveries-by-status')">4. Deliveries</button>
+                <button onclick="loadReport('warehouse-inventory')">5. Warehouse</button>
+                <button onclick="loadReport('customers-orders')">6. Customers</button>
+                <div id="reportData"></div>
+            </div>
+
+            <div id="search" class="view" style="display:none">
+                <h2>Search</h2>
+                <input id="q" placeholder="Search...">
+                <button onclick="performSearch()">Search</button>
+                <div id="searchData"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
